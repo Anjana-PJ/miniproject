@@ -5,12 +5,14 @@
     font-family: "Segoe UI", sans-serif;
 }
 
+
 /* HERO */
 .hero {
     height: 75vh;
     width:100%;
     background-image: url("kidney.jpg");
     background-size: cover;
+    
     background-position: center;
     position: relative;
     background-repeat: no-repeat;
@@ -116,3 +118,13 @@ button {
 button:hover {
     background: #005fa3;
 }
+
+/*.result-box{
+    margin-top: 20px;
+    padding: 15px;
+    border-radius:3px;
+    display:none;
+    font-size:18px;
+    text-align: center;
+
+}*/
