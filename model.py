@@ -1,32 +1,79 @@
 import pandas as pd
+import numpy as np
+import pickle
 import os
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.preprocessing import LabelEncoder
-import pickle
+from sklearn.model_selection import train_test_split
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_PATH = os.path.join(BASE_DIR, "..", "dataset", "kidney_disease.csv")
+# -------------------------------
+# 1. Locate dataset safely
+# -------------------------------
 
-print("Looking for file at:", DATA_PATH)
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+dataset_path = os.path.join(base_dir, "dataset", "cleaned_ckd.csv")
 
-df = pd.read_csv(DATA_PATH)
+# -------------------------------
+# 2. Load dataset
+# -------------------------------
 
-df.fillna(method="ffill", inplace=True)
+df = pd.read_csv(dataset_path)
 
-le = LabelEncoder()
-for col in df.columns:
-    df[col] = le.fit_transform(df[col])
+# Fix column names (remove extra quotes and spaces)
+df.columns = df.columns.str.replace("'", "").str.strip()
 
-X = df.drop("classification", axis=1)
-y = df["classification"]
+print("Available Columns:")
+print(df.columns)
 
-model = RandomForestClassifier(n_estimators=100)
-model.fit(X, y)
+# -------------------------------
+# 3. Clean data
+# -------------------------------
 
-pickle.dump(model, open("ckd_model.pkl", "wb"))
+# Replace '?' with NaN
+df.replace("?", np.nan, inplace=True)
 
-print("Model trained successfully")
+# Convert numeric columns safely
+for column in df.columns:
+    df[column] = pd.to_numeric(df[column], errors='ignore')
 
-import joblib
-joblib.dump(model,"ckd_model.pkl")
-print("Model saved successfully!")
+# Drop rows with missing values
+df.dropna(inplace=True)
+
+# -------------------------------
+# 4. Select ONLY 13 features
+# -------------------------------
+
+selected_features = [
+    'age', 'bp', 'al', 'su', 'bgr',
+    'bu', 'sc', 'sod', 'pot',
+    'hemo', 'pcv', 'wbcc', 'rbcc'
+]
+
+X = df[selected_features]
+
+# Target column (your dataset uses 'class')
+y = df['class']
+
+# Convert target to binary
+y = y.str.strip()  # remove spaces
+y = y.map({'ckd': 1, 'notckd': 0})
+
+# -------------------------------
+# 5. Train model
+# -------------------------------
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = RandomForestClassifier(random_state=42)
+model.fit(X_train, y_train)
+
+# -------------------------------
+# 6. Save model inside model folder
+# -------------------------------
+
+model_path = os.path.join(os.path.dirname(__file__), "CKD_model.pkl")
+pickle.dump(model, open(model_path, "wb"))
+
+print("Model trained successfully.")
+print("Model expects:", model.n_features_in_, "features.")
