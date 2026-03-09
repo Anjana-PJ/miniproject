@@ -1,75 +1,75 @@
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:0;
+padding:0;
 }
 
-.header {
-    background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
-    color: white;
-    text-align: center;
-    padding: 25px;
+.container{
+width:700px;
+margin:auto;
+background:white;
+padding:30px;
+margin-top:40px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
 }
 
-.container {
-    display: flex;
-    justify-content: center;
-    margin-top: 40px;
+h1{
+color:#2c3e50;
 }
 
-.form-box {
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    width: 80%;
-    max-width: 900px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+.kidney-img{
+width:120px;
+margin-bottom:20px;
 }
 
-h2 {
-    text-align: center;
-    margin-bottom: 20px;
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+input{
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
 }
 
-label {
-    font-size: 14px;
+.buttons{
+margin-top:20px;
 }
 
-input {
-    width: 100%;
-    padding: 8px;
-    margin-top: 5px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
+button{
+padding:10px 20px;
+border:none;
+background:#3498db;
+color:white;
+border-radius:5px;
+cursor:pointer;
+margin:5px;
 }
 
-button {
-    margin-top: 25px;
-    width: 100%;
-    padding: 12px;
-    background: #2c5364;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
+button:hover{
+background:#2980b9;
 }
 
-button:hover {
-    background: #203a43;
+.result{
+margin-top:30px;
+text-align:left;
 }
 
-.result {
-    margin-top: 20px;
-    padding: 15px;
-    text-align: center;
-    font-weight: bold;
-    background: #e6f2ff;
-    border-radius: 5px;
+.risk-bar{
+width:100%;
+height:20px;
+background:#ddd;
+border-radius:5px;
+margin-top:10px;
+}
+
+#riskFill{
+height:100%;
+width:0%;
+border-radius:5px;
 }
