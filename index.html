@@ -1,102 +1,101 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>CKD Detection & Prediction System</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
 
-<div class="header">
-    <h1>CKD  Detection & Prediction System</h1>
-    <p>Machine Learning Based Chronic Kidney Disease Detection</p>
-</div>
+<title>CKD Prediction System</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
 
 <div class="container">
 
-    <form action="/predict" method="POST" class="form-box">
+<h1>Chronic Kidney Disease Prediction</h1>
 
-        <h2>Patient Details</h2>
+<img src="{{ url_for('static', filename='kidney.jpg') }}" class="kidney-img">
 
-        <div class="grid">
+<form action="/predict" method="post">
 
-            <div>
-                <label>Age</label>
-                <input type="number" name="age" value="{{ request.form.get('age', '') }}" required>
-            </div>
+<div class="grid">
 
-            <div>
-                <label>Blood Pressure (mmHg)</label>
-                <input type="number" name="bp" value="{{ request.form.get('bp', '') }}" required>
-            </div>
-
-            <div>
-                <label>Albumin</label>
-                <input type="number" name="al" value="{{ request.form.get('al', '') }}" required>
-            </div>
-
-            <div>
-                <label>Sugar</label>
-                <input type="number" name="su" value="{{ request.form.get('su', '') }}" required>
-            </div>
-
-            <div>
-                <label>Blood Glucose (mg/dL)</label>
-                <input type="number" name="bgr" value="{{ request.form.get('bgr', '') }}" required>
-            </div>
-
-            <div>
-                <label>Blood Urea (mg/dL)</label>
-                <input type="number" name="bu" value="{{ request.form.get('bu', '') }}" required>
-            </div>
-
-            <div>
-                <label>Serum Creatinine (mg/dL)</label>
-                <input type="number" step="any" name="sc" value="{{ request.form.get('sc', '') }}" required>
-            </div>
-
-            <div>
-                <label>Sodium (mEq/L)</label>
-                <input type="number" name="sod" value="{{ request.form.get('sod', '') }}" required>
-            </div>
-
-            <div>
-                <label>Potassium (mEq/L)</label>
-                <input type="number" step="any" name="pot" value="{{ request.form.get('pot', '') }}" required>
-            </div>
-
-            <div>
-                <label>Hemoglobin (g/dL)</label>
-                <input type="number" step="any" name="hemo" value="{{ request.form.get('hemo', '') }}" required>
-            </div>
-
-            <div>
-                <label>Packed Cell Volume</label>
-                <input type="number" name="pcv" value="{{ request.form.get('pcv', '') }}" required>
-            </div>
-
-            <div>
-                <label>WBC Count</label>
-                <input type="number" name="wc" value="{{ request.form.get('wc', '') }}" required>
-            </div>
-
-            <div>
-                <label>RBC Count</label>
-                <input type="number" step="any" name="rc" value="{{ request.form.get('rc', '') }}" required>
-            </div>
-
-        </div>
-
-        <button type="submit">Predict CKD</button>
-
-        {% if prediction_text %}
-            <div class="result">
-                {{ prediction_text }}
-            </div>
-        {% endif %}
-
-    </form>
+<input type="number" step="any" name="age" placeholder="Age" value="{{ request.form.age }}">
+<input type="number" step="any" name="bp" placeholder="Blood Pressure" value="{{ request.form.bp }}">
+<input type="number" step="any" name="al" placeholder="Albumin" value="{{ request.form.al }}">
+<input type="number" step="any" name="su" placeholder="Sugar" value="{{ request.form.su }}">
+<input type="number" step="any" name="bgr" placeholder="Blood Glucose Random" value="{{ request.form.bgr }}">
+<input type="number" step="any" name="bu" placeholder="Blood Urea" value="{{ request.form.bu }}">
+<input type="number" step="any" name="sc" placeholder="Serum Creatinine" value="{{ request.form.sc }}">
+<input type="number" step="any" name="sod" placeholder="Sodium" value="{{ request.form.sod }}">
+<input type="number" step="any" name="pot" placeholder="Potassium" value="{{ request.form.pot }}">
+<input type="number" step="any" name="hemo" placeholder="Hemoglobin" value="{{ request.form.hemo }}">
+<input type="number" step="any" name="pcv" placeholder="Packed Cell Volume" value="{{ request.form.pcv }}">
+<input type="number" step="any" name="wc" placeholder="White Blood Cell Count" value="{{ request.form.wc }}">
+<input type="number" step="any" name="rc" placeholder="Red Blood Cell Count" value="{{ request.form.rc }}">
 
 </div>
+
+<div class="buttons">
+
+<button type="submit">Predict</button>
+
+<button type="reset">Reset</button>
+
+</div>
+
+</form>
+
+
+{% if prediction_text %}
+
+<div class="result">
+
+<h2>{{ prediction_text }}</h2>
+
+<p>Risk Probability: {{ probability }}%</p>
+
+<div class="risk-bar">
+<div id="riskFill" data-prob="{{ probability }}"></div>
+</div>
+
+<h3>Medical Recommendation</h3>
+
+<p>{{ recommendation }}</p>
+
+<h3>Explainable AI</h3>
+
+<p>{{ explanation }}</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+
+<script>
+
+var bar = document.getElementById("riskFill");
+
+if(bar){
+
+var prob = bar.getAttribute("data-prob");
+
+bar.style.width = prob + "%";
+
+if(prob < 30)
+bar.style.background = "green";
+
+else if(prob < 70)
+bar.style.background = "orange";
+
+else
+bar.style.background = "red";
+
+}
+
+</script>
 
 </body>
 </html>
