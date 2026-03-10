@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CKD Prediction Details</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="details-body">
+  <div class="details-banner">
+    <h1>Prediction Results</h1>
+  </div>
+
+  <div class="details-container">
+    <h2>Detailed Prediction Information</h2>
+    <p><strong>Risk Probability:</strong> {{ probability }}%</p>
+    <p><strong>Risk Level:</strong> {{ risk_level }}</p>
+    <p><strong>Medical Recommendation:</strong> {{ recommendation }}</p>
+    <p><strong>Explainable AI:</strong> {{ explanation }}</p>
+   <a class="back-link" href="javascript:history.back()">Go Back</a>
+  </div>
+</body>
+</html>
