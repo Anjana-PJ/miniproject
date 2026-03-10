@@ -1,75 +1,335 @@
+/* ----------- Body ----------- */
+
 body{
-font-family: Arial;
-background:#f4f6f9;
-margin:0;
-padding:0;
+  margin:0;
+  font-family:'Segoe UI', Arial;
+  background:linear-gradient(135deg,#e8f1fb,#f8fbff);
 }
 
-.container{
-width:700px;
-margin:auto;
-background:white;
-padding:30px;
-margin-top:40px;
-border-radius:10px;
-box-shadow:0 0 10px rgba(0,0,0,0.1);
-text-align:center;
+/* ----------- Banner ----------- */
+
+.banner{
+    position: relative;
+    height: 420px;
+
+    background-image: url("../static/kidney.jpg");
+    background-size: cover;
+    background-position: center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
-h1{
-color:#2c3e50;
+.banner::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background: linear-gradient(
+ rgba(0,0,0,0.5),
+ rgba(0,0,0,0.2));
 }
 
-.kidney-img{
-width:120px;
-margin-bottom:20px;
+.banner h1{
+    position:relative;
+    color:white;
+    font-size:38px;
 }
 
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
+/* ----------- Main Content Card ----------- */
+h2{
+  color:#0b1c2c;
+  font-weight: bold;
 }
+.main-content{
+
+  max-width:1050px;
+
+  width:92%;
+  margin-top:80px;
+  margin:-120px auto 80px auto;
+  background:white;
+
+  padding:60px;
+
+  border-radius:20px;
+
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+
+/* ----------- Form Title ----------- */
+
+.form-title{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.form-title h2{
+  font-weight:600;
+  color:#1e3a5f;
+}
+
+/* ----------- Grid Layout ----------- */
+
+.form-grid{
+
+  display:grid;
+  margin-top:100px;
+  grid-template-columns:repeat(2,1fr);
+
+  column-gap:40px;
+
+  row-gap:24px;
+}
+
+.main-content h2{
+  color:#071d3d;
+  text-align: center;
+  margin: 20px;
+}
+/* ----------- Labels ----------- */
+
+.form-group label{
+
+  font-weight:600;
+
+  font-size:14px;
+
+  margin-bottom:6px;
+
+  display:block;
+
+  color:#333;
+}
+
+/* ----------- Inputs ----------- */
 
 input{
-padding:10px;
-border:1px solid #ccc;
-border-radius:5px;
+
+  width:100%;
+
+  padding:14px;
+
+  border-radius:8px;
+
+  border:1px solid #d6deea;
+
+  font-size:15px;
+
+  background:#fafcff;
+
+  transition:all 0.25s ease;
 }
 
-.buttons{
-margin-top:20px;
+input:focus{
+
+  border-color:#1976d2;
+
+  box-shadow:0 0 8px rgba(30,136,229,0.25);
+
+  outline:none;
 }
 
-button{
-padding:10px 20px;
-border:none;
-background:#3498db;
-color:white;
-border-radius:5px;
-cursor:pointer;
-margin:5px;
+/* ----------- Buttons ----------- */
+
+.form-actions{
+
+  margin-top:40px;
+
+  text-align:center;
 }
 
-button:hover{
-background:#2980b9;
+.btn{
+
+  padding:14px 48px;
+
+  font-size:16px;
+
+  border-radius:8px;
+
+  cursor:pointer;
+
+  border:none;
+
+  margin:10px;
+
+  transition:all 0.25s ease;
 }
 
-.result{
-margin-top:30px;
-text-align:left;
+/* Predict Button */
+
+.btn-primary{
+
+  background:#1976d2;
+
+  color:white;
 }
 
-.risk-bar{
-width:100%;
-height:20px;
-background:#ddd;
-border-radius:5px;
-margin-top:10px;
+.btn-primary:hover{
+
+  background:#0d47a1;
+
+  transform:translateY(-2px);
 }
 
-#riskFill{
-height:100%;
-width:0%;
-border-radius:5px;
+/* Reset Button */
+
+.btn-secondary{
+
+  background:#90a4ae;
+
+  color:white;
+}
+
+.btn-secondary:hover{
+
+  background:#607d8b;
+
+  transform:translateY(-2px);
+}
+
+/* View Details Button */
+
+.btn-success{
+
+  background:#0d47a1;
+
+  color:white;
+
+  text-decoration:none;
+
+  padding:12px 30px;
+
+  border-radius:8px;
+}
+
+.btn-success:hover{
+
+  background:#08306b;
+}
+
+/* ----------- Result Card ----------- */
+
+.result-card{
+
+  margin-top:40px;
+
+  padding:35px;
+
+  background:#f5f9ff;
+
+  border-left:6px solid #1976d2;
+
+  border-radius:12px;
+
+  text-align:center;
+}
+
+.result-card h2{
+
+  margin-bottom:10px;
+
+  font-size:26px;
+}
+
+.result-card p{
+
+  font-size:17px;
+}
+
+/* ----------- Details Page Banner ----------- */
+
+.details-banner{
+
+  background:url("../static/kidney.jpg") center/cover no-repeat;
+
+  height:260px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  position:relative;
+}
+
+.details-banner::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:rgba(0,0,0,0.5);
+}
+
+.details-banner h1{
+
+  position:relative;
+
+  color:white;
+
+  font-size:38px;
+
+  font-weight:600;
+}
+
+/* ----------- Details Container ----------- */
+
+.details-container{
+
+  max-width:900px;
+
+  margin:60px auto;
+
+  background:white;
+
+  padding:60px;
+
+  border-radius:18px;
+
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+
+  text-align:center;
+}
+
+.details-container p{
+
+  font-size:18px;
+
+  line-height:1.7;
+
+  margin:20px 0;
+}
+
+/* ----------- Back Button ----------- */
+
+.back-link{
+
+  display:inline-block;
+
+  margin-top:30px;
+
+  padding:14px 30px;
+
+  background:#1976d2;
+
+  color:white;
+
+  border-radius:8px;
+
+  text-decoration:none;
+
+  font-weight:600;
+}
+
+.back-link:hover{
+
+  background:#0d47a1;
 }
