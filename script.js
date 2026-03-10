@@ -1,28 +1,29 @@
+// Reset page function
+function resetPage() {
+    window.location.href = "/";
+}
 
-const form = document.getElementById('ckdForm');
-const resultBox = document.getElementById('resultBox');
 
-form.addEventListener('submit', function(e) {
-  e.preventDefault();
+/* Modal Code (for page 2 if used) */
 
-  const formData = new FormData(form);
+const modal = document.getElementById("infoModal");
+const btn = document.getElementById("moreInfoBtn");
+const span = document.getElementsByClassName("close")[0];
 
-  fetch('/predict', {
-    method: 'POST',
-    body: formData
-  })
-  .then(res => res.json())
-  .then(data => {
-    if (data.error) {
-      resultBox.innerHTML = `<p style="color:red;">${data.error}</p>`;
-    } else {
-      resultBox.innerHTML = `
-        <p><strong>Prediction:</strong> ${data.risk_level}</p>
-        <p><strong>Risk %:</strong> ${data.risk_percentage}%</p>
-      `;
-    }
-  })
-  .catch(err => {
-    resultBox.innerHTML = `<p style="color:red;">Error: ${err}</p>`;
-  });
-});
+if(btn){
+  btn.onclick = function() {
+    modal.style.display = "block";
+  }
+}
+
+if(span){
+  span.onclick = function() {
+    modal.style.display = "none";
+  }
+}
+
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
