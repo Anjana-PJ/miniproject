@@ -1,101 +1,141 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
-<title>CKD Prediction System</title>
-
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
+  <meta charset="UTF-8">
+  <title>CKD Prediction System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
 </head>
 
 <body>
+  <div class="page-wrapper">
 
-<div class="container">
-
-<h1>Chronic Kidney Disease Prediction</h1>
-
-<img src="{{ url_for('static', filename='kidney.jpg') }}" class="kidney-img">
-
-<form action="/predict" method="post">
-
-<div class="grid">
-
-<input type="number" step="any" name="age" placeholder="Age" value="{{ request.form.age }}">
-<input type="number" step="any" name="bp" placeholder="Blood Pressure" value="{{ request.form.bp }}">
-<input type="number" step="any" name="al" placeholder="Albumin" value="{{ request.form.al }}">
-<input type="number" step="any" name="su" placeholder="Sugar" value="{{ request.form.su }}">
-<input type="number" step="any" name="bgr" placeholder="Blood Glucose Random" value="{{ request.form.bgr }}">
-<input type="number" step="any" name="bu" placeholder="Blood Urea" value="{{ request.form.bu }}">
-<input type="number" step="any" name="sc" placeholder="Serum Creatinine" value="{{ request.form.sc }}">
-<input type="number" step="any" name="sod" placeholder="Sodium" value="{{ request.form.sod }}">
-<input type="number" step="any" name="pot" placeholder="Potassium" value="{{ request.form.pot }}">
-<input type="number" step="any" name="hemo" placeholder="Hemoglobin" value="{{ request.form.hemo }}">
-<input type="number" step="any" name="pcv" placeholder="Packed Cell Volume" value="{{ request.form.pcv }}">
-<input type="number" step="any" name="wc" placeholder="White Blood Cell Count" value="{{ request.form.wc }}">
-<input type="number" step="any" name="rc" placeholder="Red Blood Cell Count" value="{{ request.form.rc }}">
-
+   <div class="banner">
+    <h1 class="title">Chronic Kidney Disease Detection</h1>
+    <p class="subtitle">Machine Learning Based Health Prediction System</p>
 </div>
 
-<div class="buttons">
+    <main class="main-content">
+       
+      <form id="predictionForm" action="/predict" method="post" class="prediction-form">
 
-<button type="submit">Predict</button>
+        <div class="form-grid">
+          <h2>Enter Patient Details</h1>
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" step="any" name="age" required placeholder="Enter age" value="{{ form_values.age if form_values }}">
+          </div>
 
-<button type="reset">Reset</button>
+          <div class="form-group">
+            <label>Blood Pressure</label>
+            <input type="number" step="any" name="bp" required placeholder="Enter blood pressure" value="{{ form_values.bp if form_values }}">
+          </div>
 
-</div>
+          <div class="form-group">
+            <label>Albumin</label>
+            <input type="number" step="any" name="al" required placeholder="Enter albumin level" value="{{ form_values.al if form_values }}">
+          </div>
 
-</form>
+          <div class="form-group">
+            <label>Sugar</label>
+            <input type="number" step="any" name="su" required placeholder="Enter sugar level" value="{{ form_values.su if form_values }}">
+          </div>
 
+          <div class="form-group">
+            <label>Blood Glucose Random</label>
+            <input type="number" step="any" name="bgr" required placeholder="Enter glucose level" value="{{ form_values.bgr if form_values }}">
+          </div>
 
-{% if prediction_text %}
+          <div class="form-group">
+            <label>Blood Urea</label>
+            <input type="number" step="any" name="bu" required placeholder="Enter blood urea" value="{{ form_values.bu if form_values }}">
+          </div>
 
-<div class="result">
+          <div class="form-group">
+            <label>Serum Creatinine</label>
+            <input type="number" step="any" name="sc" required placeholder="Enter creatinine" value="{{ form_values.sc if form_values }}">
+          </div>
 
-<h2>{{ prediction_text }}</h2>
+          <div class="form-group">
+            <label>Sodium</label>
+            <input type="number" step="any" name="sod" required placeholder="Enter sodium level" value="{{ form_values.sod if form_values }}">
+          </div>
 
-<p>Risk Probability: {{ probability }}%</p>
+          <div class="form-group">
+            <label>Potassium</label>
+            <input type="number" step="any" name="pot" required placeholder="Enter potassium level" value="{{ form_values.pot if form_values }}">
+          </div>
 
-<div class="risk-bar">
-<div id="riskFill" data-prob="{{ probability }}"></div>
-</div>
+          <div class="form-group">
+            <label>Hemoglobin</label>
+            <input type="number" step="any" name="hemo" required placeholder="Enter hemoglobin" value="{{ form_values.hemo if form_values }}">
+          </div>
 
-<h3>Medical Recommendation</h3>
+          <div class="form-group">
+            <label>Packed Cell Volume</label>
+            <input type="number" step="any" name="pcv" required placeholder="Enter PCV" value="{{ form_values.pcv if form_values }}">
+          </div>
 
-<p>{{ recommendation }}</p>
+          <div class="form-group">
+            <label>White Blood Cell Count</label>
+            <input type="number" step="any" name="wbcc" required placeholder="Enter WBC count" value="{{ form_values.wbcc if form_values }}">
+          </div>
 
-<h3>Explainable AI</h3>
+          <div class="form-group">
+            <label>Red Blood Cell Count</label>
+            <input type="number" step="any" name="rbcc" required placeholder="Enter RBC count" value="{{ form_values.rbcc if form_values }}">
+          </div>
 
-<p>{{ explanation }}</p>
+        </div>
 
-</div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Predict</button>
 
-{% endif %}
+          <!-- Reset Button -->
+          <button type="button" onclick="resetPage()" class="btn btn-secondary">
+            Reset
+          </button>
+        </div>
 
-</div>
+      </form>
 
+      {% if prediction_text %}
+      <section class="result-card">
 
-<script>
+        <h2>{{ prediction_text }}</h2>
 
-var bar = document.getElementById("riskFill");
+        <p><strong>Risk Level:</strong> {{ risk_level }}</p>
 
-if(bar){
+        <p><strong>Probability:</strong> {{ probability }}%</p>
 
-var prob = bar.getAttribute("data-prob");
+        <a class="btn btn-success"
+        href="{{ url_for('details',
+        probability=probability,
+        risk_level=risk_level,
+        recommendation=recommendation,
+        explanation=explanation,
+        age=form_values.age,
+        bp=form_values.bp,
+        al=form_values.al,
+        su=form_values.su,
+        bgr=form_values.bgr,
+        bu=form_values.bu,
+        sc=form_values.sc,
+        sod=form_values.sod,
+        pot=form_values.pot,
+        hemo=form_values.hemo,
+        pcv=form_values.pcv,
+        wbcc=form_values.wbcc,
+        rbcc=form_values.rbcc
+        ) }}">
+        View Details
+        </a>
 
-bar.style.width = prob + "%";
+      </section>
+      {% endif %}
 
-if(prob < 30)
-bar.style.background = "green";
+    </main>
 
-else if(prob < 70)
-bar.style.background = "orange";
-
-else
-bar.style.background = "red";
-
-}
-
-</script>
-
+  </div>
 </body>
 </html>
