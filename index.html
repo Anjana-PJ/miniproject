@@ -8,134 +8,339 @@
 </head>
 
 <body>
-  <div class="page-wrapper">
 
-   <div class="banner">
-    <h1 class="title">Chronic Kidney Disease Detection</h1>
-    <p class="subtitle">Machine Learning Based Health Prediction System</p>
-</div>
+  <!-- ══ BANNER ══════════════════════════════════════════ -->
+  <div class="banner">
 
-    <main class="main-content">
-       
-      <form id="predictionForm" action="/predict" method="post" class="prediction-form">
+    <!-- Full-width kidney SVG illustration -->
+    <svg class="banner-svg" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Background -->
+        <radialGradient id="bgGrad" cx="50%" cy="30%" r="70%">
+          <stop offset="0%"   stop-color="#1f0812"/>
+          <stop offset="50%"  stop-color="#0a0d1a"/>
+          <stop offset="100%" stop-color="#04060f"/>
+        </radialGradient>
 
-        <div class="form-grid">
-          <h2>Enter Patient Details</h1>
-          <div class="form-group">
-            <label>Age</label>
-            <input type="number" step="any" name="age" required placeholder="Enter age" value="{{ form_values.age if form_values }}">
-          </div>
+        <!-- Left kidney fill -->
+        <radialGradient id="lkg" cx="40%" cy="45%" r="60%">
+          <stop offset="0%"   stop-color="#d44f3a"/>
+          <stop offset="35%"  stop-color="#8b2215"/>
+          <stop offset="75%"  stop-color="#4a0f0a"/>
+          <stop offset="100%" stop-color="#1e0505"/>
+        </radialGradient>
 
-          <div class="form-group">
-            <label>Blood Pressure</label>
-            <input type="number" step="any" name="bp" required placeholder="Enter blood pressure" value="{{ form_values.bp if form_values }}">
-          </div>
+        <!-- Right kidney fill -->
+        <radialGradient id="rkg" cx="60%" cy="45%" r="60%">
+          <stop offset="0%"   stop-color="#d44f3a"/>
+          <stop offset="35%"  stop-color="#8b2215"/>
+          <stop offset="75%"  stop-color="#4a0f0a"/>
+          <stop offset="100%" stop-color="#1e0505"/>
+        </radialGradient>
 
-          <div class="form-group">
-            <label>Albumin</label>
-            <input type="number" step="any" name="al" required placeholder="Enter albumin level" value="{{ form_values.al if form_values }}">
-          </div>
+        <!-- Medulla gradient -->
+        <radialGradient id="med" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#c0392b" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#7b1a10" stop-opacity="0.4"/>
+        </radialGradient>
 
-          <div class="form-group">
-            <label>Sugar</label>
-            <input type="number" step="any" name="su" required placeholder="Enter sugar level" value="{{ form_values.su if form_values }}">
-          </div>
+        <!-- Glow filter -->
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
 
-          <div class="form-group">
-            <label>Blood Glucose Random</label>
-            <input type="number" step="any" name="bgr" required placeholder="Enter glucose level" value="{{ form_values.bgr if form_values }}">
-          </div>
+        <!-- Soft outer glow -->
+        <filter id="outerGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="18" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
 
-          <div class="form-group">
-            <label>Blood Urea</label>
-            <input type="number" step="any" name="bu" required placeholder="Enter blood urea" value="{{ form_values.bu if form_values }}">
-          </div>
+        <!-- Teal glow -->
+        <filter id="tealGlow" x="-80%" y="-80%" width="360%" height="360%">
+          <feGaussianBlur stdDeviation="12" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
 
-          <div class="form-group">
-            <label>Serum Creatinine</label>
-            <input type="number" step="any" name="sc" required placeholder="Enter creatinine" value="{{ form_values.sc if form_values }}">
-          </div>
+      <!-- Background -->
+      <rect width="1440" height="340" fill="url(#bgGrad)"/>
 
-          <div class="form-group">
-            <label>Sodium</label>
-            <input type="number" step="any" name="sod" required placeholder="Enter sodium level" value="{{ form_values.sod if form_values }}">
-          </div>
+      <!-- Subtle dot grid -->
+      <g fill="rgba(80,110,200,0.07)">
+        <circle cx="120" cy="60"  r="1.5"/><circle cx="240" cy="60"  r="1.5"/><circle cx="360" cy="60"  r="1.5"/>
+        <circle cx="480" cy="60"  r="1.5"/><circle cx="600" cy="60"  r="1.5"/><circle cx="720" cy="60"  r="1.5"/>
+        <circle cx="840" cy="60"  r="1.5"/><circle cx="960" cy="60"  r="1.5"/><circle cx="1080" cy="60" r="1.5"/>
+        <circle cx="1200" cy="60" r="1.5"/><circle cx="1320" cy="60" r="1.5"/>
+        <circle cx="120" cy="160" r="1.5"/><circle cx="240" cy="160" r="1.5"/><circle cx="360" cy="160" r="1.5"/>
+        <circle cx="480" cy="160" r="1.5"/><circle cx="600" cy="160" r="1.5"/>
+        <circle cx="840" cy="160" r="1.5"/><circle cx="960" cy="160" r="1.5"/><circle cx="1080" cy="160" r="1.5"/>
+        <circle cx="1200" cy="160" r="1.5"/><circle cx="1320" cy="160" r="1.5"/>
+        <circle cx="120" cy="260" r="1.5"/><circle cx="240" cy="260" r="1.5"/><circle cx="360" cy="260" r="1.5"/>
+        <circle cx="480" cy="260" r="1.5"/><circle cx="600" cy="260" r="1.5"/><circle cx="720" cy="260" r="1.5"/>
+        <circle cx="840" cy="260" r="1.5"/><circle cx="960" cy="260" r="1.5"/><circle cx="1080" cy="260" r="1.5"/>
+        <circle cx="1200" cy="260" r="1.5"/><circle cx="1320" cy="260" r="1.5"/>
+      </g>
 
-          <div class="form-group">
-            <label>Potassium</label>
-            <input type="number" step="any" name="pot" required placeholder="Enter potassium level" value="{{ form_values.pot if form_values }}">
-          </div>
+      <!-- ── LEFT KIDNEY ── centered at (360, 170) -->
+      <g transform="translate(360,170)" filter="url(#outerGlow)">
+        <!-- Outer glow halo -->
+        <ellipse rx="145" ry="168" fill="rgba(192,57,43,0.08)"/>
+        <!-- Main body: bean shape via path -->
+        <path d="
+          M 0,-162
+          C 60,-162 130,-120 140,-60
+          C 150,0   140,70  120,120
+          C 100,165  60,175   0,175
+          C -50,175 -100,155 -125,110
+          C -148,68 -148,-20 -130,-80
+          C -112,-138 -60,-162   0,-162 Z
+        " fill="url(#lkg)" opacity="0.95"/>
+        <!-- Hilum (inner notch on right side) -->
+        <path d="M 110,-45 Q 155,0 110,45" fill="none" stroke="#e05252" stroke-width="3.5" opacity="0.65"/>
+        <!-- Medulla -->
+        <ellipse cx="-10" cy="5" rx="72" ry="95" fill="url(#med)"/>
+        <!-- Renal pelvis -->
+        <ellipse cx="-8" cy="5" rx="35" ry="50" fill="rgba(180,60,40,0.35)"/>
+        <!-- Cortex texture arcs -->
+        <path d="M -70,-140 Q -100,-70 -95,5 Q -100,75 -70,138" fill="none" stroke="rgba(220,80,60,0.2)" stroke-width="1.5"/>
+        <path d="M  70,-140 Q  100,-70  95,5 Q  100,75  70,138" fill="none" stroke="rgba(220,80,60,0.2)" stroke-width="1.5"/>
+        <path d="M -30,-165 Q -45,-80 -42,5 Q -45,85 -30,162" fill="none" stroke="rgba(220,80,60,0.12)" stroke-width="1"/>
+        <!-- Rim glow -->
+        <path d="
+          M 0,-162
+          C 60,-162 130,-120 140,-60
+          C 150,0   140,70  120,120
+          C 100,165  60,175   0,175
+          C -50,175 -100,155 -125,110
+          C -148,68 -148,-20 -130,-80
+          C -112,-138 -60,-162   0,-162 Z
+        " fill="none" stroke="#d44f3a" stroke-width="2" opacity="0.55"/>
+      </g>
 
-          <div class="form-group">
-            <label>Hemoglobin</label>
-            <input type="number" step="any" name="hemo" required placeholder="Enter hemoglobin" value="{{ form_values.hemo if form_values }}">
-          </div>
+      <!-- ── RIGHT KIDNEY ── mirrored at (1080, 170) -->
+      <g transform="translate(1080,170) scale(-1,1)" filter="url(#outerGlow)">
+        <ellipse rx="145" ry="168" fill="rgba(192,57,43,0.08)"/>
+        <path d="
+          M 0,-162
+          C 60,-162 130,-120 140,-60
+          C 150,0   140,70  120,120
+          C 100,165  60,175   0,175
+          C -50,175 -100,155 -125,110
+          C -148,68 -148,-20 -130,-80
+          C -112,-138 -60,-162   0,-162 Z
+        " fill="url(#rkg)" opacity="0.95"/>
+        <path d="M 110,-45 Q 155,0 110,45" fill="none" stroke="#e05252" stroke-width="3.5" opacity="0.65"/>
+        <ellipse cx="-10" cy="5" rx="72" ry="95" fill="url(#med)"/>
+        <ellipse cx="-8" cy="5" rx="35" ry="50" fill="rgba(180,60,40,0.35)"/>
+        <path d="M -70,-140 Q -100,-70 -95,5 Q -100,75 -70,138" fill="none" stroke="rgba(220,80,60,0.2)" stroke-width="1.5"/>
+        <path d="M  70,-140 Q  100,-70  95,5 Q  100,75  70,138" fill="none" stroke="rgba(220,80,60,0.2)" stroke-width="1.5"/>
+        <path d="M -30,-165 Q -45,-80 -42,5 Q -45,85 -30,162" fill="none" stroke="rgba(220,80,60,0.12)" stroke-width="1"/>
+        <path d="
+          M 0,-162
+          C 60,-162 130,-120 140,-60
+          C 150,0   140,70  120,120
+          C 100,165  60,175   0,175
+          C -50,175 -100,155 -125,110
+          C -148,68 -148,-20 -130,-80
+          C -112,-138 -60,-162   0,-162 Z
+        " fill="none" stroke="#d44f3a" stroke-width="2" opacity="0.55"/>
+      </g>
 
-          <div class="form-group">
-            <label>Packed Cell Volume</label>
-            <input type="number" step="any" name="pcv" required placeholder="Enter PCV" value="{{ form_values.pcv if form_values }}">
-          </div>
+      <!-- ── URETERS connecting kidneys to center ── -->
+      <!-- Left ureter -->
+      <path d="M 500,170 Q 580,155 640,170 Q 680,180 720,170"
+        fill="none" stroke="rgba(220,80,60,0.4)" stroke-width="3" stroke-dasharray="10 6"/>
+      <!-- Right ureter -->
+      <path d="M 940,170 Q 880,155 820,170 Q 780,180 720,170"
+        fill="none" stroke="rgba(220,80,60,0.4)" stroke-width="3" stroke-dasharray="10 6"/>
 
-          <div class="form-group">
-            <label>White Blood Cell Count</label>
-            <input type="number" step="any" name="wbcc" required placeholder="Enter WBC count" value="{{ form_values.wbcc if form_values }}">
-          </div>
+      <!-- ── CENTER NODE (bladder/pelvis symbol) ── -->
+      <circle cx="720" cy="170" r="22" fill="rgba(26,188,156,0.1)" filter="url(#tealGlow)"/>
+      <circle cx="720" cy="170" r="10" fill="rgba(26,188,156,0.25)"/>
+      <circle cx="720" cy="170" r="5"  fill="#1abc9c" opacity="0.9"/>
 
-          <div class="form-group">
-            <label>Red Blood Cell Count</label>
-            <input type="number" step="any" name="rbcc" required placeholder="Enter RBC count" value="{{ form_values.rbcc if form_values }}">
-          </div>
+      <!-- Teal pulse rings -->
+      <circle cx="720" cy="170" r="28" fill="none" stroke="#1abc9c" stroke-width="1" opacity="0.3"/>
+      <circle cx="720" cy="170" r="38" fill="none" stroke="#1abc9c" stroke-width="0.7" opacity="0.15"/>
 
-        </div>
+      <!-- Bottom dark fade -->
+      <rect x="0" y="260" width="1440" height="80"
+        fill="url(#bottomFade)"/>
+      <defs>
+        <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#04060f" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#04060f" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+    </svg>
 
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Predict</button>
+    <!-- Text over SVG -->
+    <div class="banner-content">
+      <h1 class="title">Chronic Kidney Disease Detection</h1>
+      <p class="subtitle">Machine Learning Based Health Prediction System</p>
+    </div>
 
-          <!-- Reset Button -->
-          <button type="button" onclick="resetPage()" class="btn btn-secondary">
-            Reset
-          </button>
-        </div>
-
-      </form>
-
-      {% if prediction_text %}
-      <section class="result-card">
-
-        <h2>{{ prediction_text }}</h2>
-
-        <p><strong>Risk Level:</strong> {{ risk_level }}</p>
-
-        <p><strong>Probability:</strong> {{ probability }}%</p>
-
-        <a class="btn btn-success"
-        href="{{ url_for('details',
-        probability=probability,
-        risk_level=risk_level,
-        recommendation=recommendation,
-        explanation=explanation,
-        age=form_values.age,
-        bp=form_values.bp,
-        al=form_values.al,
-        su=form_values.su,
-        bgr=form_values.bgr,
-        bu=form_values.bu,
-        sc=form_values.sc,
-        sod=form_values.sod,
-        pot=form_values.pot,
-        hemo=form_values.hemo,
-        pcv=form_values.pcv,
-        wbcc=form_values.wbcc,
-        rbcc=form_values.rbcc
-        ) }}">
-        View Details
-        </a>
-
-      </section>
-      {% endif %}
-
-    </main>
-
+    <!-- Heartbeat bar -->
+    <div class="hb-bar">
+      <svg class="hb-svg" viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="0,20 100,20 120,5 135,35 150,5 165,35 180,20 280,20 300,5 315,35 330,5 345,35 360,20 460,20 480,5 495,35 510,5 525,35 540,20 640,20 660,5 675,35 690,5 705,35 720,20 820,20 840,5 855,35 870,5 885,35 900,20 1000,20 1020,5 1035,35 1050,5 1065,35 1080,20 1180,20 1200,5 1215,35 1230,5 1245,35 1260,20 1360,20 1380,5 1395,35 1410,5 1425,35 1440,20"
+          fill="none" stroke="#e05252" stroke-width="2" opacity="0.75"/>
+      </svg>
+    </div>
   </div>
+
+  <!-- ══ MAIN CARD ════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <form id="predictionForm" action="/predict" method="post" class="prediction-form">
+
+      <h2 class="form-heading">Enter Patient Details</h2>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" step="any" name="age" required placeholder="e.g. 45"
+            value="{{ form_values.age if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Blood Pressure <span class="unit">mmHg</span></label>
+          <input type="number" step="any" name="bp" required placeholder="e.g. 80"
+            value="{{ form_values.bp if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Albumin <span class="unit">g/dL</span></label>
+          <input type="number" step="any" name="al" required placeholder="e.g. 3.5"
+            value="{{ form_values.al if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Sugar</label>
+          <input type="number" step="any" name="su" required placeholder="e.g. 2"
+            value="{{ form_values.su if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Blood Glucose Random <span class="unit">mg/dL</span></label>
+          <input type="number" step="any" name="bgr" required placeholder="e.g. 148"
+            value="{{ form_values.bgr if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Blood Urea <span class="unit">mg/dL</span></label>
+          <input type="number" step="any" name="bu" required placeholder="e.g. 44"
+            value="{{ form_values.bu if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Serum Creatinine <span class="unit">mg/dL</span></label>
+          <input type="number" step="any" name="sc" required placeholder="e.g. 1.2"
+            value="{{ form_values.sc if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Sodium <span class="unit">mEq/L</span></label>
+          <input type="number" step="any" name="sod" required placeholder="e.g. 138"
+            value="{{ form_values.sod if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Potassium <span class="unit">mEq/L</span></label>
+          <input type="number" step="any" name="pot" required placeholder="e.g. 4.5"
+            value="{{ form_values.pot if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Hemoglobin <span class="unit">g/dL</span></label>
+          <input type="number" step="any" name="hemo" required placeholder="e.g. 13.5"
+            value="{{ form_values.hemo if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Packed Cell Volume <span class="unit">%</span></label>
+          <input type="number" step="any" name="pcv" required placeholder="e.g. 41"
+            value="{{ form_values.pcv if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>White Blood Cell Count <span class="unit">cells/µL</span></label>
+          <input type="number" step="any" name="wbcc" required placeholder="e.g. 7800"
+            value="{{ form_values.wbcc if form_values }}">
+        </div>
+
+        <div class="form-group">
+          <label>Red Blood Cell Count <span class="unit">million/µL</span></label>
+          <input type="number" step="any" name="rbcc" required placeholder="e.g. 5.2"
+            value="{{ form_values.rbcc if form_values }}">
+        </div>
+
+      </div><!-- /.form-grid -->
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Predict
+        </button>
+        <button type="button" onclick="resetPage()" class="btn btn-secondary">
+          Reset
+        </button>
+      </div>
+
+    </form>
+
+    <!-- ── Result Card ── -->
+    {% if prediction_text %}
+    <section class="result-card {% if 'No Chronic' in prediction_text %}result-safe{% else %}result-danger{% endif %}">
+      <div class="result-icon">
+        {% if 'No Chronic' in prediction_text %}
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        {% else %}
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        {% endif %}
+      </div>
+      <h2>{{ prediction_text }}</h2>
+      <div class="result-stats">
+        <div class="stat">
+          <span class="stat-label">Risk Level</span>
+          <span class="stat-value">{{ risk_level }}</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-label">Probability</span>
+          <span class="stat-value">{{ probability }}%</span>
+        </div>
+      </div>
+      <a class="btn btn-success"
+        href="{{ url_for('details',
+          probability=probability,
+          risk_level=risk_level,
+          recommendation=recommendation,
+          explanation=explanation,
+          age=form_values.age,
+          bp=form_values.bp,
+          al=form_values.al,
+          su=form_values.su,
+          bgr=form_values.bgr,
+          bu=form_values.bu,
+          sc=form_values.sc,
+          sod=form_values.sod,
+          pot=form_values.pot,
+          hemo=form_values.hemo,
+          pcv=form_values.pcv,
+          wbcc=form_values.wbcc,
+          rbcc=form_values.rbcc
+        ) }}">
+        View Full Details →
+      </a>
+    </section>
+    {% endif %}
+
+  </main>
+
+  
+
 </body>
 </html>
