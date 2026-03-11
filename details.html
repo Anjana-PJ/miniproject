@@ -5,18 +5,109 @@
   <title>CKD Prediction Details</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="details-body">
-  <div class="details-banner">
-    <h1>Prediction Results</h1>
+<body>
+
+  <!-- ══ BANNER ══════════════════════════════════════════ -->
+  <div class="banner banner--short">
+
+    <svg class="banner-svg" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="bgG2" cx="50%" cy="30%" r="70%">
+          <stop offset="0%"   stop-color="#1f0812"/>
+          <stop offset="50%"  stop-color="#0a0d1a"/>
+          <stop offset="100%" stop-color="#04060f"/>
+        </radialGradient>
+        <radialGradient id="kg2" cx="40%" cy="45%" r="60%">
+          <stop offset="0%"   stop-color="#d44f3a"/>
+          <stop offset="35%"  stop-color="#8b2215"/>
+          <stop offset="100%" stop-color="#1e0505"/>
+        </radialGradient>
+        <filter id="og2" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="14" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="bf2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#04060f" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#04060f" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="220" fill="url(#bgG2)"/>
+      <g fill="rgba(80,110,200,0.06)">
+        <circle cx="120" cy="60" r="1.5"/><circle cx="360" cy="60" r="1.5"/><circle cx="600" cy="60" r="1.5"/>
+        <circle cx="840" cy="60" r="1.5"/><circle cx="1080" cy="60" r="1.5"/><circle cx="1320" cy="60" r="1.5"/>
+        <circle cx="240" cy="150" r="1.5"/><circle cx="480" cy="150" r="1.5"/><circle cx="720" cy="150" r="1.5"/>
+        <circle cx="960" cy="150" r="1.5"/><circle cx="1200" cy="150" r="1.5"/>
+      </g>
+      <!-- Small left kidney -->
+      <g transform="translate(260,110) scale(0.62)" filter="url(#og2)">
+        <path d="M 0,-162 C 60,-162 130,-120 140,-60 C 150,0 140,70 120,120 C 100,165 60,175 0,175 C -50,175 -100,155 -125,110 C -148,68 -148,-20 -130,-80 C -112,-138 -60,-162 0,-162 Z" fill="url(#kg2)" opacity="0.9"/>
+        <path d="M 110,-45 Q 155,0 110,45" fill="none" stroke="#e05252" stroke-width="3.5" opacity="0.6"/>
+        <ellipse cx="-10" cy="5" rx="72" ry="95" fill="rgba(192,57,43,0.35)"/>
+        <path d="M 0,-162 C 60,-162 130,-120 140,-60 C 150,0 140,70 120,120 C 100,165 60,175 0,175 C -50,175 -100,155 -125,110 C -148,68 -148,-20 -130,-80 C -112,-138 -60,-162 0,-162 Z" fill="none" stroke="#d44f3a" stroke-width="2" opacity="0.5"/>
+      </g>
+      <!-- Small right kidney -->
+      <g transform="translate(1180,110) scale(-0.62,0.62)" filter="url(#og2)">
+        <path d="M 0,-162 C 60,-162 130,-120 140,-60 C 150,0 140,70 120,120 C 100,165 60,175 0,175 C -50,175 -100,155 -125,110 C -148,68 -148,-20 -130,-80 C -112,-138 -60,-162 0,-162 Z" fill="url(#kg2)" opacity="0.9"/>
+        <path d="M 110,-45 Q 155,0 110,45" fill="none" stroke="#e05252" stroke-width="3.5" opacity="0.6"/>
+        <ellipse cx="-10" cy="5" rx="72" ry="95" fill="rgba(192,57,43,0.35)"/>
+        <path d="M 0,-162 C 60,-162 130,-120 140,-60 C 150,0 140,70 120,120 C 100,165 60,175 0,175 C -50,175 -100,155 -125,110 C -148,68 -148,-20 -130,-80 C -112,-138 -60,-162 0,-162 Z" fill="none" stroke="#d44f3a" stroke-width="2" opacity="0.5"/>
+      </g>
+      <rect x="0" y="160" width="1440" height="60" fill="url(#bf2)"/>
+    </svg>
+
+    <div class="banner-content">
+      <span class="banner-tag">Diagnostic Report</span>
+      <h1 class="title">Prediction Results</h1>
+    </div>
+    <div class="hb-bar">
+      <svg class="hb-svg" viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="0,20 100,20 120,5 135,35 150,5 165,35 180,20 280,20 300,5 315,35 330,5 345,35 360,20 460,20 480,5 495,35 510,5 525,35 540,20 640,20 660,5 675,35 690,5 705,35 720,20 820,20 840,5 855,35 870,5 885,35 900,20 1000,20 1020,5 1035,35 1050,5 1065,35 1080,20 1180,20 1200,5 1215,35 1230,5 1245,35 1260,20 1360,20 1380,5 1395,35 1410,5 1425,35 1440,20"
+          fill="none" stroke="#e05252" stroke-width="2" opacity="0.75"/>
+      </svg>
+    </div>
   </div>
 
-  <div class="details-container">
-    <h2>Detailed Prediction Information</h2>
-    <p><strong>Risk Probability:</strong> {{ probability }}%</p>
-    <p><strong>Risk Level:</strong> {{ risk_level }}</p>
-    <p><strong>Medical Recommendation:</strong> {{ recommendation }}</p>
-    <p><strong>Explainable AI:</strong> {{ explanation }}</p>
-   <a class="back-link" href="javascript:history.back()">Go Back</a>
-  </div>
+  <!-- ══ DETAILS CARD ═════════════════════════════════════ -->
+  <main class="main-content details-page">
+
+    <h2 class="form-heading">Detailed Prediction Information</h2>
+
+    <div class="details-grid">
+
+      <div class="detail-block highlight-block">
+        <span class="detail-label">Risk Probability</span>
+        <span class="detail-big">{{ probability }}<small>%</small></span>
+      </div>
+
+      <div class="detail-block highlight-block">
+        <span class="detail-label">Risk Level</span>
+        <span class="detail-big risk-badge
+          {% if risk_level == 'High Risk' %}risk-high
+          {% elif risk_level == 'Moderate Risk' %}risk-moderate
+          {% else %}risk-low{% endif %}">
+          {{ risk_level }}
+        </span>
+      </div>
+
+      <div class="detail-block wide-block">
+        <span class="detail-label">Medical Recommendation</span>
+        <p class="detail-text">{{ recommendation }}</p>
+      </div>
+
+      <div class="detail-block wide-block">
+        <span class="detail-label">Explainable AI Insight</span>
+        <p class="detail-text">{{ explanation }}</p>
+      </div>
+
+    </div>
+
+    <div class="form-actions" style="margin-top:36px;">
+      <a class="btn btn-primary" href="javascript:history.back()">← Go Back</a>
+    </div>
+
+  </main>
+
+ 
+
 </body>
 </html>
