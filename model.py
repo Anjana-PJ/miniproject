@@ -92,3 +92,8 @@ pickle.dump(model, open(model_path, "wb"))
 pickle.dump(imputer, open(imputer_path, "wb"))
 
 print("Model trained and saved successfully.")
+
+
+
+
+
