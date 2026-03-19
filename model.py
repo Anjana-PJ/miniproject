@@ -28,9 +28,9 @@ for column in df.columns:
 # 3. Select Features
 # -------------------------------
 selected_features = [
-    'age','bp','al','su','bgr',
-    'bu','sc','sod','pot',
-    'hemo','pcv','wbcc','rbcc'
+    'age', 'bp', 'al', 'su', 'bgr',
+    'bu', 'sc', 'sod', 'pot',
+    'hemo', 'pcv', 'wbcc', 'rbcc'
 ]
 
 X = df[selected_features]
@@ -44,13 +44,13 @@ y = y[valid_indices]
 # 4. Handle Missing Values
 # -------------------------------
 imputer = SimpleImputer(strategy="median")
-X = imputer.fit_transform(X)
+X_imputed = imputer.fit_transform(X)
 
 # -------------------------------
 # 5. Train-Test Split
 # -------------------------------
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
+    X_imputed, y, test_size=0.2, random_state=42
 )
 
 # -------------------------------
@@ -62,10 +62,11 @@ param_grid = {
     'min_samples_split': [2, 5]
 }
 
-grid = GridSearchCV(RandomForestClassifier(random_state=42),
-                    param_grid,
-                    cv=5)
-
+grid = GridSearchCV(
+    RandomForestClassifier(random_state=42),
+    param_grid,
+    cv=5
+)
 grid.fit(X_train, y_train)
 best_rf = grid.best_estimator_
 
@@ -76,24 +77,30 @@ calibrated_model = CalibratedClassifierCV(best_rf, cv=5)
 calibrated_model.fit(X_train, y_train)
 model = calibrated_model
 
-print("Best Parameters:", grid.best_params_)
-print("Train Accuracy:", accuracy_score(y_train, model.predict(X_train)))
-print("Test Accuracy:", accuracy_score(y_test, model.predict(X_test)))
+# -------------------------------
+# 8. Evaluation
+# -------------------------------
+print("Best Parameters :", grid.best_params_)
+print("Train Accuracy  :", accuracy_score(y_train, model.predict(X_train)))
+print("Test Accuracy   :", accuracy_score(y_test, model.predict(X_test)))
 print("Confusion Matrix:\n", confusion_matrix(y_test, model.predict(X_test)))
-print("ROC AUC:", roc_auc_score(y_test, model.predict_proba(X_test)[:,1]))
+print("ROC AUC         :", roc_auc_score(y_test, model.predict_proba(X_test)[:, 1]))
 
 # -------------------------------
-# 8. Save Model + Imputer
+# 9. Save Model + Raw RF + Imputer
 # -------------------------------
-model_path = os.path.join(os.path.dirname(__file__), "CKD_model.pkl")
-imputer_path = os.path.join(os.path.dirname(__file__), "imputer.pkl")
+model_dir = os.path.dirname(os.path.abspath(__file__))
 
-pickle.dump(model, open(model_path, "wb"))
-pickle.dump(imputer, open(imputer_path, "wb"))
+# Calibrated model — used for accurate probability prediction
+pickle.dump(model,   open(os.path.join(model_dir, "CKD_model.pkl"), "wb"))
 
-print("Model trained and saved successfully.")
+# Raw Random Forest — used for SHAP explainability
+pickle.dump(best_rf, open(os.path.join(model_dir, "rf_model.pkl"),  "wb"))
 
+# Imputer — used for handling missing values
+pickle.dump(imputer, open(os.path.join(model_dir, "imputer.pkl"),   "wb"))
 
-
-
-
+print("\nAll files saved:")
+print("  CKD_model.pkl — calibrated model for predictions")
+print("  rf_model.pkl  — raw Random Forest for SHAP")
+print("  imputer.pkl   — median imputer")
